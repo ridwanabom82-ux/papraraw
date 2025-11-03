@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Raraw Aesthetic Rain</title>
+<style>
+  html, body {
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    height: 100%;
+    background: url("https://files.catbox.moe/y9696l.jpg") no-repeat center center fixed;
+    background-size: cover;
+  }
+
+  /* Pink metallic text */
+  .raraw {
+    position: absolute;
+    color: #ff77c0;
+    font-family: "Poppins", sans-serif;
+    font-weight: bold;
+    text-shadow: 0 0 10px #ffb3e6, 0 0 20px #ff69b4, 0 0 40px #ff1493;
+    font-size: 2em;
+    animation: fallText linear infinite;
+  }
+
+  @keyframes fallText {
+    0% {
+      transform: translateY(-10%);
+      opacity: 1;
+    }
+    100% {
+      transform: translateY(110vh);
+      opacity: 0.7;
+    }
+  }
+
+  /* Love rain */
+  .love {
+    position: absolute;
+    width: 50px;
+    height: 50px;
+    animation: fallLove linear infinite;
+  }
+
+  @keyframes fallLove {
+    0% {
+      transform: translateY(-10%) rotate(0deg);
+      opacity: 1;
+    }
+    100% {
+      transform: translateY(110vh) rotate(360deg);
+      opacity: 0.6;
+    }
+  }
+
+  /* Music button */
+  #musicButton {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    width: 50px;
+    height: 50px;
+    border: none;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.4);
+    backdrop-filter: blur(5px);
+    cursor: pointer;
+    transition: 0.3s;
+  }
+  #musicButton:hover {
+    background: rgba(255,255,255,0.7);
+  }
+</style>
+</head>
+<body>
+
+<!-- Button musik -->
+<button id="musicButton"></button>
+<audio id="bgMusic" loop>
+  <source src="https://files.catbox.moe/jvf322.mp4" type="audio/mp4">
+</audio>
+
+<script>
+const loveImages = [
+  "https://files.catbox.moe/9eoqek.jpg","https://files.catbox.moe/s8gwsm.jpg","https://files.catbox.moe/3097ci.jpg",
+  "https://files.catbox.moe/hj77za.jpg","https://files.catbox.moe/sc7b51.jpg","https://files.catbox.moe/7dykdt.jpg",
+  "https://files.catbox.moe/kqmufm.jpg","https://files.catbox.moe/2zabsl.jpg","https://files.catbox.moe/n25mjr.jpg",
+  "https://files.catbox.moe/gvcull.jpg","https://files.catbox.moe/c7qyhw.jpg","https://files.catbox.moe/ktmtuy.jpg",
+  "https://files.catbox.moe/0h295k.jpg","https://files.catbox.moe/9jpb8a.jpg","https://files.catbox.moe/rwarrl.jpg",
+  "https://files.catbox.moe/4s667m.jpg","https://files.catbox.moe/vdv8p6.jpg","https://files.catbox.moe/cqicec.jpg",
+  "https://files.catbox.moe/pivxbd.jpg","https://files.catbox.moe/5tkkho.jpg","https://files.catbox.moe/ngrv94.jpg",
+  "https://files.catbox.moe/5e60bj.jpg","https://files.catbox.moe/i22wg9.jpg","https://files.catbox.moe/kd82fr.jpg",
+  "https://files.catbox.moe/o45csz.jpg","https://files.catbox.moe/ktynzx.jpg","https://files.catbox.moe/kf485f.jpg",
+  "https://files.catbox.moe/7gm3yi.jpg","https://files.catbox.moe/na1kj1.jpg","https://files.catbox.moe/g6gvud.jpg",
+  "https://files.catbox.moe/zoqmho.jpg","https://files.catbox.moe/05pt5g.jpg","https://files.catbox.moe/ci06dv.jpg",
+  "https://files.catbox.moe/euc8ce.jpg","https://files.catbox.moe/wfohqu.jpg","https://files.catbox.moe/x6u5tw.jpg",
+  "https://files.catbox.moe/alriig.jpg","https://files.catbox.moe/ericmn.jpg","https://files.catbox.moe/74yu9g.jpg",
+  "https://files.catbox.moe/ar4zdh.jpg"
+];
+
+function createRaraw() {
+  const el = document.createElement("div");
+  el.className = "raraw";
+  el.textContent = "𝐑𝐚𝐫𝐚𝐰";
+  el.style.left = Math.random() * 100 + "vw";
+  el.style.animationDuration = (3 + Math.random() * 5) + "s";
+  document.body.appendChild(el);
+  setTimeout(() => el.remove(), 9000);
+}
+
+function createLove() {
+  const img = document.createElement("img");
+  img.className = "love";
+  img.src = loveImages[Math.floor(Math.random() * loveImages.length)];
+  img.style.left = Math.random() * 100 + "vw";
+  img.style.animationDuration = (4 + Math.random() * 6) + "s";
+  document.body.appendChild(img);
+  setTimeout(() => img.remove(), 10000);
+}
+
+// Bikin efek hujan terus menerus
+setInterval(createRaraw, 150);
+setInterval(createLove, 300);
+
+// Tombol musik
+const musicButton = document.getElementById("musicButton");
+const bgMusic = document.getElementById("bgMusic");
+let playing = false;
+
+musicButton.addEventListener("click", () => {
+  if (!playing) {
+    bgMusic.play();
+    playing = true;
+    musicButton.style.background = "rgba(255,192,203,0.8)";
+  } else {
+    bgMusic.pause();
+    playing = false;
+    musicButton.style.background = "rgba(255,255,255,0.4)";
+  }
+});
+</script>
+
+</body>
+</html>
